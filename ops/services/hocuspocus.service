@@ -1,0 +1,18 @@
+[Unit]
+Description=Hocuspocus Collaboration Server
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/projects/conting-ai
+ExecStart=/bin/bash -c "/root/.nvm/versions/node/v22.14.0//bin/npm run start:collab"
+Restart=always
+RestartSec=10
+TimeoutStartSec=30
+Environment=PATH=/root/.nvm/versions/node/v22.14.0//bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
+

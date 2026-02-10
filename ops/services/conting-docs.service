@@ -1,0 +1,12 @@
+[Unit]
+Description=Conting Docs
+After=network.target
+
+[Service]
+ExecStart=/projects/conting-docs/start.sh
+Restart=always
+User=root
+
+[Install]
+WantedBy=multi-user.target
+

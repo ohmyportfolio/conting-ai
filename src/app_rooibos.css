@@ -1,0 +1,162 @@
+/* app_rooibos.css - 커스텀 스타일 (중복 제거됨) */
+
+/* ::-webkit-scrollbar-thumb의 배경 색상만 변경 */
+::-webkit-scrollbar-thumb {
+	--tw-border-opacity: 1;
+	background-color: #b7b8b9;
+	border-color: rgba(255, 255, 255, var(--tw-border-opacity));
+	border-radius: 9999px;
+	border-width: 1px;
+}
+
+/* ProseMirror 제목 스타일 */
+.ProseMirror h1 {
+	font-size: 2em;
+	font-weight: bold;
+	margin-top: 0.67em;
+	margin-bottom: 0.67em;
+}
+
+.ProseMirror h2 {
+	font-size: 1.5em;
+	font-weight: bold;
+	margin-top: 0.83em;
+	margin-bottom: 0.83em;
+}
+
+.ProseMirror h3 {
+	font-size: 1.17em;
+	font-weight: bold;
+	margin-top: 1em;
+	margin-bottom: 1em;
+}
+
+.ProseMirror h4 {
+	font-size: 1em;
+	font-weight: bold;
+	margin-top: 1.33em;
+	margin-bottom: 1.33em;
+}
+
+.ProseMirror h5 {
+	font-size: 0.83em;
+	font-weight: bold;
+	margin-top: 1.67em;
+	margin-bottom: 1.67em;
+}
+
+.ProseMirror h6 {
+	font-size: 0.67em;
+	font-weight: bold;
+	margin-top: 2.33em;
+	margin-bottom: 2.33em;
+}
+
+/* 리스트 스타일 */
+.ProseMirror ul {
+	list-style-type: disc;
+	padding-left: 1.5em;
+	margin: 1em 0;
+}
+
+.ProseMirror ol {
+	list-style-type: decimal;
+	padding-left: 1.5em;
+	margin: 1em 0;
+}
+
+.ProseMirror .task-list {
+	list-style-type: none;
+	padding-left: 0.5em;
+	margin: 1em 0;
+}
+
+.ProseMirror .task-item {
+	display: flex;
+	align-items: flex-start;
+	margin-bottom: 0.5em;
+}
+
+.ProseMirror .task-item > label {
+	margin-right: 0.5em;
+}
+
+.ProseMirror .task-item > div {
+	flex: 1;
+}
+
+/* tiptap 제목 스타일 */
+.tiptap h1 {
+	font-size: 2em;
+	font-weight: bold;
+	margin-top: 0.67em;
+	margin-bottom: 0.67em;
+}
+
+.tiptap h2 {
+	font-size: 1.5em;
+	font-weight: bold;
+	margin-top: 0.83em;
+	margin-bottom: 0.83em;
+}
+
+.tiptap h3 {
+	font-size: 1.17em;
+	font-weight: bold;
+	margin-top: 1em;
+	margin-bottom: 1em;
+}
+
+.tiptap h4 {
+	font-size: 1em;
+	font-weight: bold;
+	margin-top: 1.33em;
+	margin-bottom: 1.33em;
+}
+
+.tiptap h5 {
+	font-size: 0.83em;
+	font-weight: bold;
+	margin-top: 1.67em;
+	margin-bottom: 1.67em;
+}
+
+.tiptap h6 {
+	font-size: 0.67em;
+	font-weight: bold;
+	margin-top: 2.33em;
+	margin-bottom: 2.33em;
+}
+
+/* tiptap 에디터 스타일 */
+.tiptap ul {
+	list-style-type: disc;
+	padding-left: 1.5em;
+	margin: 1em 0;
+}
+
+.tiptap ol {
+	list-style-type: decimal;
+	padding-left: 1.5em;
+	margin: 1em 0;
+}
+
+.tiptap .task-list {
+	list-style-type: none;
+	padding-left: 0.5em;
+	margin: 1em 0;
+}
+
+.tiptap .task-item {
+	display: flex;
+	align-items: flex-start;
+	margin-bottom: 0.5em;
+}
+
+.tiptap .task-item > label {
+	margin-right: 0.5em;
+}
+
+.tiptap .task-item > div {
+	flex: 1;
+} 

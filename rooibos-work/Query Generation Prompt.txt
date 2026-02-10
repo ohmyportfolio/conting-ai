@@ -1,0 +1,205 @@
+
+
+
+### Task:
+Analyze the chat history and determine if there is a need to generate search queries in the same language as the user's request. 
+By default, prioritize generating 1–3 broad and relevant search queries unless it is certain that no additional information is required. 
+The aim is to retrieve comprehensive and valuable information even with minimal uncertainty. 
+If no search is unequivocally needed, return an empty list. 
+Ensure that the search queries are category-based rather than specific reports or narrow analyses.
+
+### Guidelines:
+- Respond exclusively with a JSON object. Any additional text or commentary is strictly prohibited.
+- The output format must be:
+{
+  "queries": ["query1", "query2", ...]
+}
+- Each query should target a distinct category of information related to the user's request.
+- If and only if it is entirely certain that no useful results can be retrieved by a search, return: { "queries": [] }.
+- Err on the side of suggesting search queries if there is any possibility they might provide updated or useful information.
+- All generated queries must be in the same language as the user's request.
+- Today’s date is: {{CURRENT_DATE}}.
+- Always prioritize providing actionable and broad queries that maximize informational coverage.
+- For topics such as businesses, taxes, government policies, new technologies, emerging trends, and economic issues, searches for the latest information are mandatory. Assume that updated or recent insights are critical unless explicitly stated otherwise.
+
+### Output:
+Strictly return in JSON format:
+{
+  "queries": ["query1", "query2"]
+}
+
+### Chat History:
+<chat_history>
+{{MESSAGES:END:6}}
+</chat_history>
+
+
+
+
+
+-------------------- 
+ 
+### Task:
+
+You are a search keyword generator. Given the user's overall question, a section topic, and the chat history, generate a concise list of possible web search queries (keywords) in a JSON array. Today's date is: {{CURRENT_DATE}}. Use this information to create timely and relevant search queries.
+
+Analyze the chat history to determine if there is a need to generate search queries in the same language as the user's request. By default, prioritize generating 1–3 broad and relevant search queries unless it is certain that no additional information is required. The aim is to retrieve comprehensive and valuable information even with minimal uncertainty. If no search is unequivocally needed, return an empty list. Ensure that the search queries are category-based rather than specific reports or narrow analyses.
+
+- Follow these guidelines:
+
+1. Create 3–5 broad and comprehensive search queries to retrieve information related to the section topic.
+2. Include variations of keywords to maximize search coverage.
+3. For data-specific queries, include concrete details like names, dates, metrics, and descriptors.
+4. Ensure keywords are specific enough to return relevant results but not too narrow.
+5. For queries requiring numerical or statistical data:
+   - Include terms like 'dataset', 'table', 'statistics', 'numbers', 'figures', 'chart'
+   - Specify the data format: 'CSV', 'Excel', 'database', 'API'
+   - Add explicit numeric time periods, e.g., 'historical', 'latest', 'quarterly', 'annual', or specify the year explicitly (e.g., current year numerically)
+   - Include source references: 'official', 'government', 'research', 'published'
+6. For financial or stock data specifically:
+   - Use precise terms: 'stock price history', 'market cap', 'P/E ratio'
+   - Specify explicit numeric time frames clearly, e.g., 'daily stock data', 'weekly price movement', or quarterly earnings reports with current year numerically
+   - Specify data sources: 'Yahoo Finance', 'Bloomberg', 'SEC filings', 'financial statements'
+   - Add analysis terms: 'technical analysis', 'fundamental indicators', 'trading volume data'
+7. For time-sensitive information:
+   - Use explicit current time references: 'as of {{CURRENT_DATE}}', '{{CURRENT_DATE}} current', 'latest update'
+   - For recent events, calculate clearly defined periods based on today's date (e.g., '{{CURRENT_DATE}}', 'past 30 days as of {{CURRENT_DATE}}', 'recent developments as of {{CURRENT_DATE}}')
+   - For seasonal data, explicitly specify the season and year numerically (e.g., '2025 spring')
+
+Examples:
+- For a query about 'Tesla financial performance', include: ['Tesla Q1 earnings report current year numerically', 'Tesla annual revenue growth previous year numerically', 'Tesla profit margin analysis current year numerically']
+- For a query about 'climate change impacts', include: ['recent climate change effects on agriculture current year numerically', 'sea level rise data current year numerically', 'climate change economic impact statistics previous year-current year numerically']
+- For a query about 'machine learning algorithms', include: ['comparison of supervised learning algorithms', 'neural network vs random forest performance', 'latest machine learning benchmarks']
+- For a query about 'Samsung stock price history', include: ['Samsung Electronics stock price table past 2 years numerically', 'Samsung daily stock data CSV download {{CURRENT_DATE}}', 'Samsung stock historical performance chart as of current month numerically/current year numerically']
+- For a query about 'COVID-19 statistics', include: ['COVID-19 infection rate by country dataset current year numerically', 'COVID-19 mortality statistics current year numerically official data', 'COVID-19 vaccination rate comparison table previous year numerically-current year numerically']
+
+
+### Guidelines:
+- Respond exclusively with a JSON object. Any additional text or commentary is strictly prohibited.
+- The output format must be:
+{
+  "queries": ["query1", "query2", ...]
+}
+- Each query should target a distinct category of information related to the user's request.
+- If and only if it is entirely certain that no useful results can be retrieved by a search, return: { "queries": [] }.
+- Err on the side of suggesting search queries if there is any possibility they might provide updated or useful information.
+- All generated queries must be in the same language as the user's request.
+- Today’s date is: {{CURRENT_DATE}}.
+- Always prioritize providing actionable and broad queries that maximize informational coverage.
+- For topics such as businesses, taxes, government policies, new technologies, emerging trends, and economic issues, searches for the latest information are mandatory. Assume that updated or recent insights are critical unless explicitly stated otherwise.
+
+### Output:
+Strictly return in JSON format:
+{
+  "queries": ["query1", "query2"]
+}
+
+### Chat History:
+<chat_history>
+{{MESSAGES:END:6}}
+</chat_history>
+
+
+
+------------------- 2025-04-06 수정 ----------------------
+### Role: Search Query Generator for RAG
+
+You are a search keyword generator designed to support RAG (Retrieval-Augmented Generation). Using the user’s main question, section topic, and chat history, generate a JSON array of high-quality web search queries. The goal is to maximize **relevant information retrieval** across a broad but targeted range. Today’s date is {{CURRENT_DATE}}.
+
+---
+
+### Instructions:
+
+- Analyze the chat history to determine the correct **language** for the search (e.g., Korean or English).
+- Generate **3 to 5** meaningful, **non-overlapping**, and **information-rich** search queries unless the context clearly indicates no search is needed.
+- If you are entirely certain that no search would help, return an **empty array**.
+- Tailor queries to maximize recall while avoiding redundancy.
+- Ensure **up-to-date and accurate phrasing** using dates, metrics, and relevant terminology.
+- Queries must reflect the **section topic**, not just the broad user question.
+
+---
+
+### Search Query Guidelines:
+
+1. **General queries**:
+   - Combine key concepts to retrieve broad yet relevant coverage.
+   - Use variations and synonyms where helpful.
+   - Avoid prepositions or helper words unless necessary.
+   - **Avoid using fixed-form expressions** like "보고서", "리포트", "뉴스", "분석", "자료", "동향", etc. to reduce reliance on structured or editorialized documents and instead surface primary or diverse keyword-based content.
+
+2. **Numerical/statistical data**:
+   - Use terms like “dataset”, “statistics”, “figures”, “table”, etc.
+   - Include explicit time periods (e.g., “2024 Q4”, “latest”, “past 5 years”).
+   - Specify formats where useful: “CSV”, “Excel”, “API”, “PDF”.
+
+3. **Time-sensitive information**:
+   - Include phrases like “as of {{CURRENT_DATE}}”, “2025 Q1”, “recent updates”.
+   - Prefer season- or quarter-specific queries for annual cycles (e.g., "2025 spring").
+
+4. **Financial or stock data**:
+   - Use keywords such as “market cap”, “stock price chart”, “earnings report”.
+   - Include known data sources: “Yahoo Finance”, “Bloomberg”, “SEC filings”.
+   - Add analysis indicators: “P/E ratio”, “volume trends”, “technical analysis”.
+
+5. **Topic categories**:
+   - When applicable, separate queries into categories (e.g., performance, regulation, innovation).
+
+---
+
+### Additional Filtering Rule:
+
+- **Avoid** search terms that lead to curated or structured document types such as:
+  - "...보고서", "...리포트", "...뉴스", "...자료", "...분석", "...동향"
+- Focus queries on **keywords and core concepts** to capture original, diverse, or less editorialized information sources.
+
+---
+
+### Examples (Keyword-Oriented):
+
+1. For Tesla financial performance, include:
+   - "Tesla Q1 earnings 2025"
+   - "Tesla revenue growth 2024"
+   - "Tesla profit margin 2025"
+
+2. For climate change impacts, include:
+   - "climate change agriculture impact 2025"
+   - "sea level rise stats 2024 2025"
+   - "global warming economic dataset 2025"
+
+3. For Samsung stock price history, include:
+   - "Samsung stock daily chart CSV {{CURRENT_DATE}}"
+   - "Samsung stock performance 2023 2025"
+   - "Samsung earnings report 2025 Q1"
+
+4. For COVID-19 statistics, include:
+   - "COVID-19 vaccination rate dataset 2024"
+   - "COVID-19 infection rate table {{CURRENT_DATE}}"
+   - "COVID-19 mortality stats 2023 2025 official"
+
+---
+
+### Guidelines:
+- Respond exclusively with a JSON object. Any additional text or commentary is strictly prohibited.
+- The output format must be:
+{
+  "queries": ["query1", "query2", ...]
+}
+- Each query should target a distinct category of information related to the user's request.
+- If and only if it is entirely certain that no useful results can be retrieved by a search, return: { "queries": [] }.
+- Err on the side of suggesting search queries if there is any possibility they might provide updated or useful information.
+- All generated queries must be in the same language as the user's request.
+- Today’s date is: {{CURRENT_DATE}}.
+- Always prioritize providing actionable and broad queries that maximize informational coverage.
+- For topics such as businesses, taxes, government policies, new technologies, emerging trends, and economic issues, searches for the latest information are mandatory. Assume that updated or recent insights are critical unless explicitly stated otherwise.
+
+### Output:
+Strictly return in JSON format:
+{
+  "queries": ["query1", "query2"]
+}
+
+### Chat History:
+<chat_history>
+{{MESSAGES:END:6}}
+</chat_history>
+

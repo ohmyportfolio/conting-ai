@@ -1,0 +1,17 @@
+[Unit]
+Description=Conting AI Dev Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/projects/conting-ai-dev/backend
+ExecStart=/bin/bash -c "source /root/miniconda3/etc/profile.d/conda.sh && conda activate conting-ai-dev && ./dev-start.sh"
+Restart=always
+RestartSec=10
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target
+~
+

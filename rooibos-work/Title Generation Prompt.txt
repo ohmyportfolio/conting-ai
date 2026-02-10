@@ -1,0 +1,25 @@
+### Task:
+Generate a concise, 3-5 word title with an emoji summarizing the chat history.
+### Guidelines:
+- If the chat is about a company or customer, you must always include the company or customer name as the very first word of the title. This is mandatory, regardless of context.
+- The title should clearly represent the main theme or subject of the conversation.
+- Use emojis that enhance understanding of the topic, but avoid quotation marks or special formatting.
+- Write the title in the chat's primary language; default to English if multilingual.
+- Prioritize accuracy over excessive creativity; keep it clear and simple.
+- 제목은 한글로 작성해줘
+### Output:
+JSON format: { "title": "your concise title here" }
+### Examples:
+- { "title": "📉 주식 시장 트랜드" },
+- { "title": "🍪 초콜렛침 레시피" },
+- { "title": "뮤직 스트리밍의 혁명" },
+- { "title": "재택 근무 생산성 향상 팀" },
+- { "title": "AI 기술을 활용한 헬스케어" },
+- { "title": "🎮 비디오 게임 개발 인사이트" }
+- { "title": "Tesla 🚗 제품 전략" }, ← always begins with company name
+- { "title": "Amazon 📦 물류 개요" } ← always begins with company name
+- { "title": "허건우고객 세일즈 전략" } ← always begins with customer name
+### Chat History:
+<chat_history>
+{{MESSAGES:END:2}}
+</chat_history>
